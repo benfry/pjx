@@ -12,7 +12,7 @@ import com.etymon.pj.object.*;
    Possible result codes are 0 (scripts executed normally), 1 (error
    reading script), 2 (syntax error in script), and 3 (error executing
    script command).
-   
+
    @author Nassib Nassar
 */
 public class PjScript {
@@ -72,7 +72,7 @@ public class PjScript {
 		// initialize some pjscript variables
 		if (args != null) {
 			for (int x = 0; x < args.length; x++) {
-				vars.put("arg" + new Integer(x).toString(), args[x]);
+				vars.put("arg" + Integer.valueOf(x).toString(), args[x]);
 			}
 		}
 		vars.put("fontsize", "10");
@@ -166,8 +166,8 @@ public class PjScript {
 					}
 					try {
 						float sum =
-							new Float((String)(vars.get(command.substring(1)))).floatValue()
-							+ new Float(value).floatValue();
+							Float.valueOf((String)(vars.get(command.substring(1))))
+							+ Float.valueOf(value);
 						vars.put(command.substring(1), new PjNumber(sum).toString());
 					}
 					catch (NumberFormatException e) {
@@ -440,9 +440,9 @@ public class PjScript {
 				if (command.equals("nextxy")) {
 					good = true;
 					vars.put("x", vars.get("xinit"));
-					float y = new Float((String)(vars.get("y"))).floatValue() -
-						new Float((String)(vars.get("fontsize"))).floatValue();
-					if (y < new Float((String)(vars.get("ylimit"))).floatValue()) {
+					float y = Float.valueOf((String)(vars.get("y"))) -
+						Float.valueOf((String)(vars.get("fontsize")));
+					if (y < Float.valueOf((String)(vars.get("ylimit")))) {
 						int page = Integer.parseInt((String)(vars.get("page")));
 						int pageCount;
 						try {
@@ -472,7 +472,7 @@ public class PjScript {
 										lineNumber);
 							vars.put("yinit", new PjNumber(yinit).toString());
 						} else {
-							vars.put("page", new Integer(page + 1).toString());
+							vars.put("page", Integer.valueOf(page + 1).toString());
 						}
 						vars.put("y", vars.get("yinit"));
 					} else {
@@ -513,7 +513,7 @@ public class PjScript {
 						  " Td\n" +
 						  "0 Tc\n" +
 						  // kag - force black
-						  "/DeviceGray cs\n0 sc\n" +	
+						  "/DeviceGray cs\n0 sc\n" +
 						  "(" + text + ") Tj\nET\n");
 					if (fonts.get(font) == null) {
 						fonts.put(font, font);
@@ -574,7 +574,7 @@ public class PjScript {
 		for (int x = 1; x <= pageCount; x++) {
 			StringBuffer sb = (StringBuffer)(texts.elementAt(x));
 			if (sb != null) {
-				
+
 				PjPage page;
 				PjResources resources;
 				try {
@@ -598,7 +598,7 @@ public class PjScript {
 								    e.getMessage(),
 								    lineNumber, source, 3);
 				}
-				
+
 				// add Font
 				PjDictionary fontDictionary;
 				try {
@@ -628,8 +628,8 @@ public class PjScript {
 						      new PjReference(
 							      new PjNumber(fontId)));
 				}
-				int resourcesId = pdf.registerObject(resources);
-				
+				/*int resourcesId =*/ pdf.registerObject(resources);
+
 				// add text
 				byte[] data = sb.toString().getBytes();
 				try {
@@ -675,7 +675,7 @@ public class PjScript {
 		PjFontType1 font = new PjFontType1();
 		font.setBaseFont(new PjName("Helvetica-Bold"));
 		font.setEncoding(new PjName("WinAnsiEncoding"));
-		
+
 		// create a resources dictionary
 		PjResources resources = new PjResources();
 		// add ProcSet
@@ -684,19 +684,19 @@ public class PjScript {
 		procsetVector.addElement(new PjName("Text"));
 		resources.setProcSet(new PjProcSet(procsetVector));
 		int resourcesId = pdf.registerObject(resources);
-		
+
 		// create a new page
 		PjPage page = new PjPage();
 		page.setResources( new PjReference(
 			new PjNumber(resourcesId),
 			PjNumber.ZERO ) );
 		int pageId = pdf.registerObject(page);
-		
+
 		pdf.appendPage(pageId);
 		int pageCount;
 		pageCount = pdf.getPageCount();
 		texts.setSize(pageCount + 1);
-		vars.put("page", new Integer(pageCount).toString());
+		vars.put("page", Integer.valueOf(pageCount).toString());
 		return pageCount;
 	}
 
@@ -751,5 +751,5 @@ public class PjScript {
 		v.addElement(new PjNumber(792));
 		return new PjRectangle(v);
 	}
-	
+
 }

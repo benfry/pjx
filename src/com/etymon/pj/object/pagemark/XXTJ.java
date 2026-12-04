@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -18,13 +17,13 @@ public class XXTJ
 	public PjArray getArray() {
 		return _array;
 	}
-	
+
 	public long writePdf(OutputStream os) throws IOException {
 		long z = _array.writePdf(os);
 		z = z + writeln(os, " TJ");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -33,7 +32,7 @@ public class XXTJ
         public Object clone() throws CloneNotSupportedException {
 		return new XXTJ((PjArray)(_array.clone()));
 	}
-	
+
 	public boolean equals(Object obj) {
 		if (obj == null) {
 			return false;
@@ -46,5 +45,5 @@ public class XXTJ
 	}
 
 	private PjArray _array;
-	
+
 }

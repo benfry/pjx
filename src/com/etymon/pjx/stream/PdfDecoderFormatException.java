@@ -4,8 +4,6 @@
 
 package com.etymon.pjx.stream;
 
-import com.etymon.pjx.*;
-
 /**
    Thrown if a stream decoder encounters data in a stream that it
    cannot decode.
@@ -13,7 +11,7 @@ import com.etymon.pjx.*;
 */
 public class PdfDecoderFormatException
 	extends PdfDecoderException {
-	
+
 	/**
 	   Creates an instance of this exception with a detailed
 	   message.
@@ -22,7 +20,7 @@ public class PdfDecoderFormatException
 	public PdfDecoderFormatException(String s) {
 		super(s);
 	}
-	
+
 	/**
 	   Creates an instance of this exception with a detailed
 	   message and offset.  A detailed message is a String that

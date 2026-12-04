@@ -1,9 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
-import com.etymon.pj.exception.*;
 
 /**
    A representation of a PDF type 1 font dictionary.
@@ -67,5 +64,5 @@ public class PjFontType1
 	public Object clone() throws CloneNotSupportedException {
 		return new PjFontType1(cloneHt());
 	}
-		
+
 }

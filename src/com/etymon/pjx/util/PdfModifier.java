@@ -70,7 +70,7 @@ public class PdfModifier {
 	public PdfModifier(PdfManager manager) {
 
 		_m = manager;
-		
+
 	}
 
 	/**
@@ -83,19 +83,19 @@ public class PdfModifier {
 		synchronized (this) {
 
 			PdfDictionary trailer = _m.getTrailerDictionary();
-			
+
 			Map map = trailer.getMap();
-			
+
 			Object root = map.get(PdfModifier.PDFNAME_ROOT);
-			
+
 			if ( !(root instanceof PdfReference) ) {
 				throw new com.etymon.pjx.PdfFormatException("Catalog dictionary is not an indirect reference.");
 			}
-			
+
 			return (PdfReference)root;
 		}
 	}
-	
+
 	/**
 	   Retrieves the document's catalog.
 	   @return the catalog object.
@@ -111,7 +111,7 @@ public class PdfModifier {
 			if (catalogRef == null) {
 				return null;
 			}
-			
+
 			Object catalog = _m.getObjectIndirect(catalogRef);
 
 			if ( !(catalog instanceof PdfDictionary) ) {
@@ -131,13 +131,13 @@ public class PdfModifier {
 	 */
 	public void setCatalog(PdfDictionary catalog) throws com.etymon.pjx.PdfFormatException {
 		synchronized (this) {
-		
+
 			PdfReference catalogRef = getCatalogReference();
 
 			if (catalogRef != null) {
-				
+
 				_m.setObject(catalog, catalogRef.getObjectNumber());
-					     
+
 			} else {
 
 				// add catalog as a new indirect object
@@ -145,9 +145,9 @@ public class PdfModifier {
 
 				// add reference to catalog in file
 				// trailer dictionary
-				
+
 				PdfDictionary trailer = _m.getTrailerDictionary();
-			
+
 				Map map = trailer.getMap();
 
 				HashMap h = new HashMap(map.size());
@@ -177,13 +177,13 @@ public class PdfModifier {
 			PdfDictionary catalog = getCatalog();
 
 			Map map = catalog.getMap();
-			
+
 			Object pages = map.get(PdfModifier.PDFNAME_PAGES);
-			
+
 			if ( !(pages instanceof PdfReference) ) {
 				throw new com.etymon.pjx.PdfFormatException("Page tree root (Pages) is not an indirect reference.");
 			}
-			
+
 			return (PdfReference)pages;
 		}
 	}
@@ -203,7 +203,7 @@ public class PdfModifier {
 			if (pageTreeRootRef == null) {
 				return null;
 			}
-			
+
 			Object pageTreeRoot = _m.getObjectIndirect(pageTreeRootRef);
 
 			if ( !(pageTreeRoot instanceof PdfDictionary) ) {
@@ -225,22 +225,22 @@ public class PdfModifier {
 	 */
 	public void setPageTreeRoot(PdfDictionary pageTreeRoot) throws IOException, com.etymon.pjx.PdfFormatException {
 		synchronized (this) {
-		
+
 			PdfReference pageTreeRootRef = getPageTreeRootReference();
 
 			if (pageTreeRootRef != null) {
-				
+
 				_m.setObject(pageTreeRoot, pageTreeRootRef.getObjectNumber());
-					     
+
 			} else {
 
 				// add page tree root as a new indirect object
 				int pageTreeRootId = _m.addObject(pageTreeRoot);
 
 				// add reference to page tree root in catalog
-				
+
 				PdfDictionary catalog = getCatalog();
-			
+
 				Map map = catalog.getMap();
 
 				HashMap h = new HashMap(map.size());
@@ -255,9 +255,7 @@ public class PdfModifier {
 		}
 	}
 
-	/**
-	   @deprecated
-	 */
+	/*
 	private void getFieldsAddField(ArrayList fieldList, PdfReference fieldRef)
 		throws IOException, com.etymon.pjx.PdfFormatException {
 
@@ -274,7 +272,7 @@ public class PdfModifier {
 
 		// add the field to the list
 		fieldList.add(field);
-		
+
 		// check if there are any kids
 		PdfArray kids;
 		try {
@@ -283,7 +281,7 @@ public class PdfModifier {
 		catch (ClassCastException e) {
 			throw new com.etymon.pjx.PdfFormatException("Kids object is not an array.");
 		}
-		
+
 		// if there are kids, descend the tree
 		if (kids != null) {
 			List kidsV = kids.getList();
@@ -298,13 +296,13 @@ public class PdfModifier {
 				catch (ClassCastException e) {
 					throw new com.etymon.pjx.PdfFormatException("Kids array element is not a reference.");
 				}
-				
+
 				getFieldsAddField(fieldList, fieldRef2);
 
 			}
 		}
-		
 	}
+	*/
 
 	/**
 	   This method is provided for compatibility with PJ.  It will
@@ -320,16 +318,16 @@ public class PdfModifier {
 			try {
 
 				Map origFieldHt = new HashMap(origField.getMap());
-				
+
 				Map fieldHt = field.getMap();
-				
+
 				// store old value for use in search/replace within appeareances stream(s)
 				PdfString oldValue = (PdfString)(fieldHt.get(new PdfName("V")));
-				
+
 				PdfString valueString = new PdfString(value);
 				origFieldHt.put(new PdfName("V"), valueString);
 				origFieldHt.put(new PdfName("DV"), valueString);
-				
+
 				// determine quadding
 				PdfInteger q = (PdfInteger)(_m.getObjectIndirect((PdfObject)(fieldHt.get(new PdfName("Q")))));
 				boolean leftJustified = false;
@@ -349,7 +347,7 @@ public class PdfModifier {
 						leftJustified = true;
 					}
 				}
-				
+
 				PdfDictionary ap =
 					(PdfDictionary)(_m.getObjectIndirect((PdfObject)(fieldHt.get(new PdfName("AP")))));
 				Map apHt;
@@ -361,8 +359,8 @@ public class PdfModifier {
 					int apnId;
 					PdfReference apnRef;
 					PdfObject apn;
-					PdfDictionary apnDict;
-					byte[] apnBuffer;
+					// PdfDictionary apnDict;
+					// byte[] apnBuffer;
 					if (apnObj instanceof PdfReference) {
 						// it's an indirect object
 						apnRef = (PdfReference)apnObj;
@@ -375,13 +373,13 @@ public class PdfModifier {
 						apHt.put(new PdfName("N"), apnRef);
 						apn = apnObj;
 					}
-					
+
 					// "/C" = center text
 					// this assumes Courier 10 pt; we can add support
 					// for others if needed.
 					// it also assumes a page width of 8.5"; this also could
 					// be adjusted or read from the document.
-					
+
 					float rectX1 = 0;
 					float rectX2 = 0;
 					float rectWidth = 0;
@@ -394,7 +392,7 @@ public class PdfModifier {
 						rectX2 = ((PdfNumber)rectList.get(2)).getFloat();
 						rectWidth = rectX2 - rectX1;
 					}
-					
+
 					if ( (apn != null) && (apn instanceof PdfStream) ) {
 						// if centered: remove any text matrix adjustments.
 						// get page mark operators
@@ -428,9 +426,9 @@ public class PdfModifier {
 				if (apHt != null) {
 					origFieldHt.put(new PdfName("AP"), new PdfDictionary(apHt));
 				}
-				
+
 				return new PdfDictionary(origFieldHt);
-				
+
 			}
 			catch (com.etymon.pj.exception.PdfFormatException e) {
 				throw new com.etymon.pjx.PdfFormatException(e.getMessage());
@@ -447,7 +445,7 @@ public class PdfModifier {
 	 */
 	private static void replaceTextData(Vector pmVector, PdfString oldText, PdfString newText)
 		throws com.etymon.pj.exception.PdfFormatException {
-		
+
 		// this method replaces text data oldS with newS
 
 		int pmX = pmVector.size();
@@ -458,10 +456,10 @@ public class PdfModifier {
 		// no particular reason for searching backwards; just
 		// because this was adapted from clearTextMatrixX()
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTj) {
 				XTj tj = (XTj)pm;
 				if (tj.getText().equals(oldTextPj)) {
@@ -469,10 +467,10 @@ public class PdfModifier {
 					pmVector.setElementAt(newTj, pmX);
 				}
 			}
-			
+
 		}
 	}
-	
+
 	// used exclusively by updateFieldValue()
 	/**
 	   @deprecated
@@ -486,17 +484,17 @@ public class PdfModifier {
 		int pmX = pmVector.size();
 		float textWidth = 0;
 		float rectCenter = rectWidth / 2;
-		
+
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTj) {
 				XTj tj = (XTj)pm;
 				textWidth = tj.getText().getString().length() * 6;
 			}
-			
+
 			if (pm instanceof XTm) {
 				float newX = rectCenter - (textWidth / 2);
 				if (newX < 0) {
@@ -513,14 +511,12 @@ public class PdfModifier {
 				pmVector.setElementAt(newTm, pmX);
 				pmX = 0;  // Tm found, now we can stop
 			}
-			
+
 		}
 	}
-	
+
+	/*
 	// used exclusively by updateFieldValue()
-	/**
-	   @deprecated
-	 */
 	private static void clearTextMatrixX(Vector pmVector) {
 		// this method examines the last text matrix in
 		// pmVector and sets the X matrix value to 0.
@@ -528,10 +524,10 @@ public class PdfModifier {
 		int pmX = pmVector.size();
 
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTm) {
 				XTm tm = (XTm)pm;
 				XTm newTm = new XTm(
@@ -544,14 +540,11 @@ public class PdfModifier {
 				pmVector.setElementAt(newTm, pmX);
 				pmX = 0;  // Tm found, now we can stop
 			}
-			
+
 		}
 	}
 
 	// used exclusively by inheritFieldAttributes()
-	/**
-	   @deprecated
-	 */
 	private void inheritFieldAttributesCollapse(PjName name, Hashtable ht, PjDictionary newNode, PjDictionary parent) {
 		if (ht.get(name) == null) {
 			Object obj = parent.getHashtable().get(name);
@@ -560,5 +553,5 @@ public class PdfModifier {
 			}
 		}
 	}
-	
+	*/
 }

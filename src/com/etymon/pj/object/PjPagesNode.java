@@ -1,8 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 import com.etymon.pj.exception.*;
 
 /**

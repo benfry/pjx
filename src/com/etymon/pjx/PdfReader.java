@@ -30,29 +30,29 @@ public final class PdfReader {
 
 		}
 	}
-	
+
 	protected PdfInput getPdfInput() {
 		return _pdfInput;
 	}
-	
+
 	/**
 	   A placeholder used by the PDF parser to mark the end of an
 	   array.
 	*/
 	protected class ArrayEnd extends ParserObject { }
-	
+
 	/**
 	   A placeholder used by the PDF parser to mark the end of a
 	   dictionary.
 	 */
 	protected class DictionaryEnd extends ParserObject { }
-		
+
 	/**
 	   A placeholder used by the PDF parser to mark the end of a
 	   dictionary that is also followed by a stream.
 	 */
 	protected class DictionaryEndStream extends ParserObject { }
-		
+
 	/**
 	   The superclass of inner classes used by this
 	   <code>PdfReader</code> to mark positions while parsing PDF
@@ -63,9 +63,9 @@ public final class PdfReader {
 		protected int writePdf(PdfWriter w, boolean spacing) throws IOException {
 			return 0;
 		}
-		
+
 	}
-	
+
 	/**
 	   The regular expression that matches a PDF header.
 	*/
@@ -107,7 +107,7 @@ public final class PdfReader {
 
 		// String 68
 		"(" + PdfReader.REGEX_WHITESPACE + "*((\\()|(<[^<]))" + PdfReader.REGEX_ANY_CHAR + ")|" +
-		
+
 		// Name 76
 		"(" + PdfReader.REGEX_WHITESPACE +
 							  "*/((#\\d\\d)|(" + PdfReader.REGEX_REGULAR + "))*" +
@@ -141,7 +141,7 @@ public final class PdfReader {
 		"(" + PdfReader.REGEX_WHITESPACE + "*\\]" + PdfReader.REGEX_ANY_CHAR + ")" +
 
 		")"
-		
+
 		);
 
 	/**
@@ -151,7 +151,7 @@ public final class PdfReader {
 		PdfReader.REGEX_EOL + "startxref" +
 		PdfReader.REGEX_WHITESPACE +
 		"+\\d+" + PdfReader.REGEX_WHITESPACE);
-	
+
 	/**
 	   The regular expression that matches the beginning of an
 	   xref section (specifically, the "xref" key word).
@@ -172,7 +172,7 @@ public final class PdfReader {
 	*/
 	protected static final Pattern _patXrefTable = Pattern.compile(
 		"xref" + PdfReader.REGEX_WHITESPACE + "*" +
-		PdfReader.REGEX_EOL + "[^t]*" + "trailer" + 
+		PdfReader.REGEX_EOL + "[^t]*" + "trailer" +
 		PdfReader.REGEX_WHITESPACE + "+");
 
 	/**
@@ -204,7 +204,7 @@ public final class PdfReader {
 	   The regular expression that matches literally any character.
 	*/
 	protected static final String REGEX_ANY_CHAR = "[\\x00-\\xFF]";
-	
+
 	/**
 	   The regular expression that matches a comment in PDF.
 	*/
@@ -225,7 +225,7 @@ public final class PdfReader {
 	   The regular expression that matches a regular character in PDF.
 	*/
 	protected static final String REGEX_REGULAR = "[^\\x00\\t\\n\\f\\r \\(\\)<>\\[\\]\\{\\}/%]";
-	
+
 	/**
 	   The regular expression that matches a white-space or
 	   delimiter (stopping syntactic entities) in PDF.
@@ -260,7 +260,7 @@ public final class PdfReader {
 		_pdfInput = pdfInput;
 
 	}
-	
+
         /**
            Closes the PDF document and releases any system resources
            associated with it.
@@ -293,7 +293,7 @@ public final class PdfReader {
         protected PdfObject parseObject(long start, long end, CharBuffer cbuf,
 					XrefTable xt) throws IOException, PdfFormatException {
 		Matcher m;
-		
+
 		m = _patPdfObject.matcher(cbuf);
 		if (m.lookingAt()) {
 
@@ -301,7 +301,7 @@ public final class PdfReader {
 				cbuf.position(cbuf.position() + m.end() - 1);
 				return PdfNull.valueOf();
 			}
-			
+
 			if (m.group(12) != null) {
 				String s = m.group();
 				s = s.substring(0, s.length() - 1).trim();
@@ -311,13 +311,13 @@ public final class PdfReader {
 					Integer.parseInt(sp[0]),
 					Integer.parseInt(sp[1]) );
 			}
-			
+
 			if (m.group(30) != null) {
 				PdfBoolean bool = PdfBoolean.valueOf(m.group(35) != null);
 				cbuf.position(cbuf.position() + m.end() - 1);
 				return bool;
 			}
-			
+
 			if (m.group(43) != null) {
 				String s = m.group();
 				s = s.substring(0, s.length() - 1).trim();
@@ -337,19 +337,19 @@ public final class PdfReader {
 				cbuf.position(cbuf.position() + m.end() - 1);
 				return new PdfFloat(Float.parseFloat(s));
 			}
-			
+
 			if (m.group(68) != null) {
 				cbuf.position( cbuf.position() + m.start() );
 				return new PdfString( PdfString.pdfToString(cbuf) );
 			}
-			
+
 			if (m.group(76) != null) {
 				String s = m.group();
 				s = s.substring(0, s.length() - 1).trim();
 				cbuf.position(cbuf.position() + m.end() - 1);
 				return new PdfName(PdfName.pdfToString(s));
 			}
-			
+
 			if (m.group(89) != null) {
 				cbuf.position(cbuf.position() + m.end() - 1);
 				HashMap h = new HashMap();
@@ -402,21 +402,21 @@ public final class PdfReader {
 					bbuf.limit(cbuf.position() + len);
 					bb.put(bbuf);
 					bbuf.limit(bbuf.capacity());
-					
+
 					return PdfStream.wrap(d, bb);
 				}
 			}
-			
+
 			if (m.group(94) != null) {
 				cbuf.position(cbuf.position() + m.end());
 				return new DictionaryEndStream();
 			}
-			
+
 			if (m.group(105) != null) {
 				cbuf.position(cbuf.position() + m.end() - 1);
 				return new DictionaryEnd();
 			}
-			
+
 			if (m.group(110) != null) {
 				cbuf.position(cbuf.position() + m.end() - 1);
 				ArrayList a = new ArrayList();
@@ -434,12 +434,12 @@ public final class PdfReader {
 				} while (!done);
 				return PdfArray.wrap(a);
 			}
-			
+
 			if (m.group(115) != null) {
 				cbuf.position(cbuf.position() + m.end() - 1);
 				return new ArrayEnd();
 			}
-			
+
 		}
 		throw new PdfFormatException("Object not recognized.", cbuf.position());
 	}
@@ -470,7 +470,7 @@ public final class PdfReader {
 		// read that will contain the entire xref section; so
 		// we must try progressively larger blocks until we
 		// can match the whole section
-		ByteBuffer bbuf;
+		// ByteBuffer bbuf;
 		CharBuffer cbuf;
 		int blockSize;
 		if (xt != null) {
@@ -499,24 +499,24 @@ public final class PdfReader {
 				break;
 			}
 		} while ( !done );
-		
+
 		XrefTable r;
 
 		if (xt != null) {
-			
+
 			r = xt;
-			
+
 		} else {
-			
+
 			// first read past xref table to get trailer
 			m = _patXrefTable.matcher(cbuf);
 			if ( !(m.lookingAt()) ) {
 				throw new PdfFormatException(
 					"Cross-reference table or trailer not found at correct position.", startxref);
 			}
-			
+
 			int trailer_offset = cbuf.position() + m.end();
-			
+
 			// read trailer
 			PdfObject pobj = readObject(startxref + trailer_offset, endtrailer,
 						    false, null);
@@ -524,7 +524,7 @@ public final class PdfReader {
 				throw new PdfFormatException(
 					"Trailer dictionary not found.", trailer_offset);
 			}
-			
+
 			// get Prev value
 			PdfDictionary trailerDictionary = (PdfDictionary)pobj;
 			Map trailerMap = trailerDictionary.getMap();
@@ -540,7 +540,7 @@ public final class PdfReader {
 				}
 				prev[0] = ((PdfNumber)obj).getLong();
 			}
-			
+
 			// get xref size
 			obj = trailerMap.get(PDFNAME_SIZE);
 			if ( !(obj instanceof PdfInteger) ) {
@@ -553,14 +553,14 @@ public final class PdfReader {
 			int[] rgeneration = new int[xrefSize];
 			byte[] rusage = new byte[xrefSize];
 			r = XrefTable.wrap(rindex, rgeneration, rusage, trailerDictionary);
-			
+
 			// rewind to xref beginning
 			cbuf.position(0);
 		}
 
 		// added startxref to XrefTable's startxref list
-		r.getStartxrefList().add(new Long(startxref));
-		
+		r.getStartxrefList().add(Long.valueOf(startxref));
+
 		m = _patXref.matcher(cbuf);
 		if ( !(m.lookingAt()) ) {
 			throw new PdfFormatException(
@@ -586,13 +586,13 @@ public final class PdfReader {
 			int x = Integer.parseInt(sp[0]);
 			int n = Integer.parseInt(sp[1]);
 			char[] ca = new char[11];
-			
+
 			long[] index = r.unwrapIndexArray();
 			int[] generation = r.unwrapGenerationArray();
 			byte[] usage = r.unwrapUsageArray();
-			
+
 			for ( ; n > 0; n--, x++) {
-				
+
 				// check for existing data
 				if ( (xt != null) && (usage[x] != XrefTable.ENTRY_UNDEFINED) ) {
 					cbuf.position(cbuf.position() + 20);
@@ -609,7 +609,7 @@ public final class PdfReader {
 				}
 			}
 		} while (!done);
-		
+
 		// if this is not the most recently updated
 		// xref, then we didn't need to read the
 		// trailer beforehand (to get the table size);
@@ -622,7 +622,7 @@ public final class PdfReader {
 				throw new PdfFormatException(
 					"Trailer dictionary not found.", trailer_offset);
 			}
-			
+
 			// get Prev value
 			PdfDictionary trailerDictionary = (PdfDictionary)pobj;
 			Map trailerMap = trailerDictionary.getMap();
@@ -639,7 +639,7 @@ public final class PdfReader {
 				prev[0] = ((PdfNumber)obj).getInt();
 			}
 		}
-		
+
 		return r;
         }
 
@@ -695,9 +695,9 @@ public final class PdfReader {
 				}
 				cbuf.position(m.end() - 1);
 			}
-			
+
 			return parseObject(start, end, cbuf, xt);
-			
+
 		}
         }
 
@@ -750,11 +750,11 @@ public final class PdfReader {
 			do {
 				xt = readPartialXrefTable(xt, start, prev);
 				start = prev[0];
-				
+
 			} while (start != -1);
 			xt.createSortedIndexArray();
 			return xt;
 		}
 	}
-	
+
 }

@@ -982,8 +982,8 @@ public class Pdf {
 			int apnId;
 			PjReference apnRef;
 			PjObject apn;
-			PjDictionary apnDict;
-			byte[] apnBuffer;
+			// PjDictionary apnDict;
+			// byte[] apnBuffer;
 			if (apnObj instanceof PjReference) {
 				// it's an indirect object
 				apnRef = (PjReference)apnObj;
@@ -1115,6 +1115,7 @@ public class Pdf {
 	}
 
 
+	/*
 	// used exclusively by updateFieldValue()
 	private static void clearTextMatrixX(Vector pmVector) {
 		// this method examines the last text matrix in
@@ -1142,6 +1143,7 @@ public class Pdf {
 
 		}
 	}
+	*/
 
 
 	private void inheritPageAttributesCollapse(PjName name, Hashtable ht, PjPagesNode newNode, PjPagesNode parent) {

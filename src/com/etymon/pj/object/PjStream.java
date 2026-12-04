@@ -42,7 +42,7 @@ public class PjStream
 	public PjStreamDictionary getStreamDictionary() {
 		return _d;
 	}
-	
+
 	/**
 	   Returns the byte array used in the representation of this
 	   stream.
@@ -221,7 +221,7 @@ public class PjStream
 		}
 		return new PjStream(newPjd, byteArrayOut.toByteArray());
 	}
-	
+
 	/**
 	   Sets the Length field in the stream dictionary to
 	   accurately reflect the length of the stream.  It is not
@@ -258,7 +258,7 @@ public class PjStream
 	public Object clone() throws CloneNotSupportedException {
 		return new PjStream((PjStreamDictionary)(_d.clone()), (byte[])(_s.clone()));
 	}
-	
+
 	/**
 	   Renumbers object references within this object.  This
 	   method calls itself recursively to comprehensively renumber
@@ -343,7 +343,7 @@ public class PjStream
 
 	protected PjStreamDictionary _d;
 	protected byte[] _s;
-	
+
 	static long bytesToLong(byte [] b, int offset, int len) {
 		long val = 0, exp = 0;
 		for(int i=offset+len-1;i >= offset;i--) {
@@ -431,10 +431,10 @@ public class PjStream
 		} catch(IOException e) {
 			System.out.println(e);
 		}
-		return out.toByteArray();	
+		return out.toByteArray();
 	}
 
-	static long toWord(byte [] b, int offset, int sigDigits) { 
+	static long toWord(byte [] b, int offset, int sigDigits) {
 		long v1, v2, v3, v4, v5;
 		long p4 = (long)Math.pow(85,4);
 		long p3 = (long)Math.pow(85,3);
@@ -459,7 +459,7 @@ public class PjStream
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		try {
 			int ptr = 0;
-			int len = src.length - 2;	// ignore end of 
+			int len = src.length - 2;	// ignore end of
 							// data marker
 
 			for(;;) {
@@ -503,7 +503,7 @@ public class PjStream
 				byte b4 = (byte)(word & 255);
 				byte b3 = (byte)((word>>>8) & 255);
 				byte b2 = (byte)((word>>>16) & 255);
-				byte b1 = (byte)((word>>>24) & 255);
+				// byte b1 = (byte)((word>>>24) & 255);
 				count -= 1;
 				if(count == 1) {
 					out.write(b4);
@@ -520,6 +520,6 @@ public class PjStream
 		} catch(IOException e) {
 			System.out.println(e);
 		}
-		return out.toByteArray();	
+		return out.toByteArray();
 	}
 }

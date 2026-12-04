@@ -30,7 +30,7 @@ public class PjNumber
 	   @return the integer value of this object.
 	*/
 	public int getInt() {
-		return new Float(_f).intValue();
+		return Float.valueOf(_f).intValue();
 	}
 
 	/**
@@ -38,7 +38,7 @@ public class PjNumber
 	   @return the long value of this object.
 	*/
 	public long getLong() {
-		return new Float(_f).longValue();
+		return Float.valueOf(_f).longValue();
 	}
 
 	/**
@@ -46,7 +46,7 @@ public class PjNumber
 	   @return true if this number has no fractions.
 	*/
 	public boolean isInteger() {
-		return ( ((float)(new Float(_f).intValue())) == _f );
+		return ( ((float)(Float.valueOf(_f).intValue())) == _f );
 	}
 
         /**
@@ -56,10 +56,10 @@ public class PjNumber
            @exception IOException if an I/O error occurs.
          */
         public long writePdf(OutputStream os) throws IOException {
-                Float ft = new Float(_f);
+                Float ft = Float.valueOf(_f);
                 int x = ft.intValue();
                 if ((float)x == _f) {
-                        return write(os, new Integer(x));
+                        return write(os, Integer.valueOf(x));
                 } else {
                         return write(os, ft);
                 }
@@ -86,7 +86,7 @@ public class PjNumber
 	public Object clone() {
 		return this;
 	}
-	
+
 	/**
 	   Compares two PjNumber objects for equality.
 	   @param obj the reference object to compare to.
@@ -109,13 +109,13 @@ public class PjNumber
 	   @return a hashcode value for this object.
 	*/
 	public int hashCode() {
-		return new Float(_f).hashCode();
+		return Float.valueOf(_f).hashCode();
 	}
-	
+
 	public static final PjNumber ZERO = new PjNumber(0);
 	public static final PjNumber ONE = new PjNumber(1);
 	public static final PjNumber TWO = new PjNumber(2);
-	
+
 	private float _f;
-	
+
 }

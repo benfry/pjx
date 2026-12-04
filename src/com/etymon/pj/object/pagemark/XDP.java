@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -24,7 +23,7 @@ public class XDP
 	public PjName getTag() {
 		return _tag;
 	}
-	
+
 	public PjObject getProperties() {
 		return _properties;
 	}
@@ -36,7 +35,7 @@ public class XDP
 		z = z + writeln(os, " DP");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -44,7 +43,7 @@ public class XDP
 	public Object clone() {
 		return this;
 	}
-	
+
 	public boolean equals(Object obj) {
 		if (obj == null) {
 			return false;
@@ -59,5 +58,5 @@ public class XDP
 
 	private PjName _tag;
 	private PjObject _properties;
-	
+
 }

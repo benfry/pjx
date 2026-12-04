@@ -1,8 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 import com.etymon.pj.exception.*;
 
 /**
@@ -76,7 +74,7 @@ public class PjEncoding
                 }
                 return true;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -85,5 +83,5 @@ public class PjEncoding
 	public Object clone() throws CloneNotSupportedException {
 		return new PjEncoding(cloneHt());
 	}
-	
+
 }

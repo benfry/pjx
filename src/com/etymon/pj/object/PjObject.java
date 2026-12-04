@@ -1,8 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 
 /**
    A PDF object representation.  This is the base class for all

@@ -12,7 +12,7 @@ public class PdfParser {
 		long[][] xref = getXref(pdf, raf);
 		byte[] data;
 		PjObject object;
-		Hashtable ht = new Hashtable();
+		// Hashtable ht = new Hashtable();
 		for (int x = 0; x < xref.length; x++) {
 			if (xref[x][2] == 1) {
 				raf.seek(xref[x][0]);
@@ -37,7 +37,7 @@ public class PdfParser {
 		pdf._objects.setObjectAt(obj, num);
 		return obj;
 	}
-	
+
 	private static long[][] getXref(Pdf pdf, RandomAccessFile raf) throws
 		IOException, PjException {
 		// we assume that the cross-reference table as a whole
@@ -108,7 +108,7 @@ public class PdfParser {
 					}
 				}
 				if (abort == false) {
-					return new Long(new String(sb)).longValue();
+					return Long.valueOf(new String(sb)).longValue();
 				}
 			}
 		}
@@ -171,7 +171,7 @@ public class PdfParser {
 		}
 		return buffer;
 	}
-	
+
 	// deprecated
 	// RandomAccessFile.readLine() does not seem to work!
 	// this is a replacement, but it also discards the trailing
@@ -213,7 +213,7 @@ public class PdfParser {
 		}
 	}
 
-	
+
 	public static void parseXref(byte[] data, long[][] xref, int start) throws XrefFormatException {
 		PdfParserState state = new PdfParserState();
 		state._data = data;
@@ -235,10 +235,10 @@ public class PdfParser {
 			for (x = 0; x < count; x++) {
 				getLine(state);
 				st = new StringTokenizer(state._token);
-				xref[index][0] = new Integer(
-					st.nextToken()).longValue();
-				xref[index][1] = new Integer(
-					st.nextToken()).longValue();
+				// xref[index][0] = new Integer(st.nextToken()).longValue();
+				xref[index][0] = Long.valueOf(st.nextToken());
+				// xref[index][1] = new Integer(st.nextToken()).longValue();
+				xref[index][1] = Long.valueOf(st.nextToken());
 				if (st.nextToken().equals("n")) {
 					xref[index][2] = 1;
 				} else {
@@ -248,7 +248,7 @@ public class PdfParser {
 			}
 		}
 	}
-	
+
 	public static PjObject parse(Pdf pdf, RandomAccessFile raf, long[][] xref, byte[] data, int start)
 		throws IOException, PjException {
 		PdfParserState state = new PdfParserState();
@@ -340,7 +340,7 @@ public class PdfParser {
 				(Character.isDigit(state._token.charAt(0)))
 				|| (state._token.charAt(0) == '-')
 				|| (state._token.charAt(0) == '.') ) {
-				stack.push(new PjNumber(new Float(state._token).floatValue()));
+				stack.push(new PjNumber(Float.valueOf(state._token)));
 			}
 			else if (state._token.charAt(0) == '(') {
 				stack.push(new PjString(PjString.decodePdf(state._token)));
@@ -448,7 +448,7 @@ public class PdfParser {
 		}
 		return false;
 	}
-	
+
 	private static boolean getToken(PdfParserState state) {
 		if (state._stream != -1) {
 			state._streamToken = new byte[state._stream];
@@ -465,7 +465,7 @@ public class PdfParser {
 		boolean hstring = false;
 		char c = '\0';
 		char last;
-		int x;
+		// int x;
 		while (state._pos < state._data.length) {
 			last = c;
 			c = (char)(state._data[state._pos]);

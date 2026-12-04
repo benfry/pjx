@@ -1,8 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 import com.etymon.pj.exception.*;
 
 /**
@@ -125,7 +123,7 @@ public class PjResources
 	public static boolean isLike(PjDictionary dictionary) {
 		return (dictionary.getHashtable().get(PjName.PROCSET) != null);
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -134,5 +132,5 @@ public class PjResources
 	public Object clone() throws CloneNotSupportedException {
 		return new PjResources(cloneHt());
 	}
-	
+
 }

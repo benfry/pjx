@@ -1,8 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 import com.etymon.pj.exception.*;
 
 /**
@@ -58,7 +56,7 @@ public class PjFontDescriptor
 		super();
 		_h.put(PjName.TYPE, PjName.FONTDESCRIPTOR);
 	}
-	
+
 	/**
 	   Creates a font descriptor dictionary as a wrapper around a Hashtable.
 	   @param h the Hashtable to use for this dictionary.
@@ -105,35 +103,35 @@ public class PjFontDescriptor
 	public static boolean flagsFixedWidth(int flags) {
 		return ((flags & (1 << 0)) != 0);
 	}
-	
+
 	public static boolean flagsSerif(int flags) {
 		return ((flags & (1 << 1)) != 0);
 	}
-	
+
 	public static boolean flagsSymbolic(int flags) {
 		return ((flags & (1 << 2)) != 0);
 	}
-	
+
 	public static boolean flagsScript(int flags) {
 		return ((flags & (1 << 3)) != 0);
 	}
-	
+
 	public static boolean flagsRomanCharSet(int flags) {
 		return ((flags & (1 << 5)) != 0);
 	}
-	
+
 	public static boolean flagsItalic(int flags) {
 		return ((flags & (1 << 6)) != 0);
 	}
-	
+
 	public static boolean flagsAllCap(int flags) {
 		return ((flags & (1 << 16)) != 0);
 	}
-	
+
 	public static boolean flagsSmallCap(int flags) {
 		return ((flags & (1 << 17)) != 0);
 	}
-	
+
 	public static boolean flagsForceBoldAtSmallSizes(int flags) {
 		return ((flags & (2 << 18)) != 0);
 	}
@@ -144,11 +142,11 @@ public class PjFontDescriptor
 	public String getFlagBits() throws InvalidPdfObjectException {
 		int _flags = ((PjNumber)hget(PjName.FLAGS)).getInt();
 		StringBuffer buf = new StringBuffer();
-		
+
 		for (int i = 0; i <= 31; i++) {
 			// bit range is 1 to 32 in spec, so that's a loop from 0 to
 			// 31 here.
-			
+
 			if ((_flags & 1) == 1) {
 				buf.append(PjFDFlagBitNames[i] + " ");
 			}
@@ -160,7 +158,7 @@ public class PjFontDescriptor
 			return null;
 		}
 	}
-	
+
 	public void setFontBBox(PjRectangle fontbbox) {
 		_h.put(PjName.FONTBBOX, fontbbox);
 	}

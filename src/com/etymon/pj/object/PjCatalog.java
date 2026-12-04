@@ -1,8 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 import com.etymon.pj.exception.*;
 
 /**
@@ -43,7 +41,7 @@ public class PjCatalog
 	public PjObject getOutlines() throws InvalidPdfObjectException {
 		return hget(PjName.OUTLINES);
 	}
-	
+
 	public void setPageMode(PjName pageMode) {
 		_h.put(PjName.PAGEMODE, pageMode);
 	}
@@ -180,5 +178,5 @@ public class PjCatalog
 	public Object clone() throws CloneNotSupportedException {
 		return new PjCatalog(cloneHt());
 	}
-	
+
 }

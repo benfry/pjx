@@ -22,7 +22,7 @@ public final class PdfManager {
 	public long getStartxref() {
 		return _last_startxref;
 	}
-	
+
 	protected static final PdfName PDFNAME_PREV = new PdfName("Prev");
 
 	protected static final PdfName PDFNAME_SIZE = new PdfName("Size");
@@ -45,7 +45,7 @@ public final class PdfManager {
 	   The PDF input document.
 	 */
 	protected PdfReader _reader;
-	
+
 	/**
 	   Returns the <code>PdfReader</code> instance associated with
 	   this document.
@@ -57,7 +57,7 @@ public final class PdfManager {
 
 		}
 	}
-	
+
 	/**
 	   The beginning offset of the cross-reference table in the
 	   PDF input document.
@@ -93,7 +93,7 @@ public final class PdfManager {
 		_xt = null;
 
 		_trailer = new PdfDictionary(new HashMap());
-		
+
 		_modsize = 1;
 		construct();
 
@@ -171,15 +171,15 @@ public final class PdfManager {
 		int catalogId = addObject(new PdfDictionary(map));
 
 		// Create Info dictionary with default fields. ?
-		
+
 		// Update trailer dictionary.
 		map = new HashMap(getTrailerDictionary().getMap());
 		map.put(new PdfName("Root"),
 			new PdfReference(catalogId, 0));
 		setTrailerDictionary(new PdfDictionary(map));
-		
+
 	}
-	
+
 	/**
            Constructs a <code>PdfManager</code> representing an
            existing PDF document.
@@ -209,7 +209,7 @@ public final class PdfManager {
 		synchronized (this) {
 
 			int id = _modsize++;
-			
+
 			setObject(obj, id);
 
 			return id;
@@ -227,13 +227,13 @@ public final class PdfManager {
 	*/
 	public PdfObject getObject(int objectNumber) throws IOException, PdfFormatException {
 		synchronized (this) {
-			
+
 			// first check hashmap
-			PdfObject obj = (PdfObject)_modobj.get(new Integer(objectNumber));
+			PdfObject obj = (PdfObject)_modobj.get(Integer.valueOf(objectNumber));
 			if (obj != null) {
 				return obj;
 			}
-			
+
 			// next try the xref
 			if (_reader == null) {
 				return null;
@@ -245,7 +245,7 @@ public final class PdfManager {
 			long end = _xt.estimateObjectEnd(objectNumber);
 			return _reader.readObject(start, end, true, _xt);
 		}
-		
+
 	}
 
 	/**
@@ -266,7 +266,7 @@ public final class PdfManager {
 			if (obj == null) {
 				return null;
 			}
-			
+
 			if (obj instanceof PdfReference) {
 				// this should be changed from
 				// recursive to iterative, for best
@@ -275,7 +275,7 @@ public final class PdfManager {
 			} else {
 				return obj;
 			}
-			
+
 		}
 	}
 
@@ -321,7 +321,7 @@ public final class PdfManager {
 	 */
 	public void setObject(PdfObject obj, int objectNumber) {
 		synchronized (this) {
-			_modobj.put(new Integer(objectNumber), obj);
+			_modobj.put(Integer.valueOf(objectNumber), obj);
 			if (objectNumber >= _modsize) {
 				_modsize = objectNumber + 1;
 			}
@@ -362,7 +362,7 @@ public final class PdfManager {
 	public long writeDocument(PdfWriter pdfWriter) throws IOException, PdfFormatException {
 		return writeDocument(pdfWriter, true);
 	}
-	
+
 	/**
 	   Writes the document in PDF format, including all
 	   modifications made through this <code>PdfManager</code>.
@@ -393,35 +393,35 @@ public final class PdfManager {
 	public long writeDocument(PdfWriter pdfWriter, boolean useIncrementalUpdate)
 		throws IOException, PdfFormatException {
 		synchronized (this) {
-			
+
 			int modsize = _modsize;
 			XrefTable xt = _xt;
 			PdfReader reader = _reader;
 			Map modobj = _modobj;
-			
+
 			boolean incUpdate;
 			if (reader == null) {
 				incUpdate = false;
 			} else {
 				incUpdate = useIncrementalUpdate;
 			}
-			
+
 			PdfWriter w = pdfWriter;
 			long pos = 0;
-			
+
 			if (incUpdate) {
 				pos += w.writeCopy(reader);
 			} else {
 				pos += w.writeHeader();
 			}
-			
+
 			long[] nindex = new long[modsize];
 			int[] ngeneration = new int[modsize];
 			byte[] nusage = new byte[modsize];
 			// (maybe we should ideally clone the
 			// trailer instead of modifying the original)
 			HashMap ntrailerMap = new HashMap(_trailer.getMap());
-			
+
 			long[] index = null;
 			int[] generation = null;
 			byte[] usage = null;
@@ -431,7 +431,7 @@ public final class PdfManager {
 				generation = xt.unwrapGenerationArray();
 				usage = xt.unwrapUsageArray();
 			}
-			
+
 			int id;
 			// iterate through modified objects, adding
 			// them to the new XrefTrailer
@@ -441,7 +441,7 @@ public final class PdfManager {
 				nusage[id] = XrefTable.ENTRY_IN_USE;
 				nindex[id] = pos;
 				PdfObject obj = (PdfObject)modobj.get(key);
-				
+
 				// determine generation number
 				if (reader == null) {
 					ngeneration[id] = 0;
@@ -452,16 +452,16 @@ public final class PdfManager {
 						ngeneration[id] = 0;
 					}
 				}
-				
+
 				if ( (incUpdate) || (reader == null) ) {
 					pos += w.writeObjectIndirect(obj, id, ngeneration[id]);
 				}
 			}
-			
+
 			// always keep entry 0
 			ngeneration[0] = 65535;
 			nusage[0] = XrefTable.ENTRY_FREE;
-			
+
 			if (!incUpdate) {
 				for (id = 1; id < modsize; id++) {
 					PdfObject obj = null;
@@ -477,32 +477,32 @@ public final class PdfManager {
 							nusage[id] = usage[id];
 						}
 					} else {
-						obj = (PdfObject)modobj.get(new Integer(id));
+						obj = (PdfObject)modobj.get(Integer.valueOf(id));
 					}
 					if (nusage[id] == XrefTable.ENTRY_IN_USE) {
 						nindex[id] = pos;
 						pos += w.writeObjectIndirect(obj, id, ngeneration[id]);
 					}
-					
+
 				}
 			}
-			
+
 			if (incUpdate) {
 				ntrailerMap.put(PDFNAME_PREV, new PdfLong(_startxref));
 			} else {
 				ntrailerMap.remove(PDFNAME_PREV);
 			}
 			ntrailerMap.put(PDFNAME_SIZE, new PdfInteger(modsize));
-			
+
 			XrefTable nxt = XrefTable.wrap(nindex, ngeneration, nusage,
 						       new PdfDictionary(ntrailerMap));
-			
+
 			_last_startxref = pos;
-			
+
 			pos += w.writeXrefTable(nxt, pos);
 
 			return pos;
 		}
 	}
-	
+
 }

@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -32,7 +31,7 @@ public class XEI
 		z = z + writeln(os, "EI");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -41,7 +40,7 @@ public class XEI
 		// may need to be changed since we've added image data
 		return this;
 	}
-	
+
 	public boolean equals(Object obj) {
 		// may need to be changed since we've added image data
 		if (obj == null) {
@@ -56,5 +55,5 @@ public class XEI
 
 	private PjDictionary _properties;
 	private byte[] _imageData;
-	
+
 }

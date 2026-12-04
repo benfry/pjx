@@ -1,7 +1,6 @@
 package com.etymon.pj.samples;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.*;
 import com.etymon.pj.exception.*;
 import com.etymon.pj.object.*;
@@ -23,7 +22,7 @@ public class UncompressPdf {
 		System.out.println("any flate-compressed streams.");
 		try {
 			System.out.println("Reading and parsing input file...");
-			
+
 			// load the infile
 			Pdf pdf = new Pdf(infile);
 
@@ -32,7 +31,7 @@ public class UncompressPdf {
 			if (pdf.getEncryptDictionary() != null) {
 				System.out.println("File appears to be encrypted.");
 			}
-			
+
 			int y = pdf.getMaxObjectNumber();
 
 			for (int x = 1; x <= y; x++) {
@@ -46,7 +45,7 @@ public class UncompressPdf {
 				}
 
 			}
-			
+
 			System.out.println("Writing modified output file...");
 
 			pdf.writeToFile(outfile);
@@ -60,5 +59,5 @@ public class UncompressPdf {
 			System.out.println(ioe);
 		}
 	}
-	
+
 }

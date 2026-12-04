@@ -34,11 +34,11 @@ public class PjxConvert {
 		if (obj instanceof PdfInteger) {
 			return new PjNumber( (float)((PdfInteger)obj).getInt() );
 		}
-		
+
 		if (obj instanceof PdfFloat) {
 			return new PjNumber( ((PdfFloat)obj).getFloat() );
 		}
-		
+
 		if (obj instanceof PdfString) {
 			return new PjString( ((PdfString)obj).getString() );
 		}
@@ -113,19 +113,19 @@ public class PjxConvert {
 		}
 
 		throw new com.etymon.pj.exception.PdfFormatException("Error converting object from PJX format.");
-		
+
 	}
-	
+
 	public static PdfObject toPjxObject(PjObject obj) throws com.etymon.pj.exception.PdfFormatException {
 
 		if (obj instanceof PjNull) {
 			return PdfNull.valueOf();
 		}
-		
+
 		if (obj instanceof PjBoolean) {
 			return PdfBoolean.valueOf( ((PjBoolean)obj).getBoolean() );
 		}
-		
+
 		if (obj instanceof PjNumber) {
 			PjNumber n = (PjNumber)obj;
 			float f = n.getFloat();
@@ -136,15 +136,15 @@ public class PjxConvert {
 				return new PdfFloat(f);
 			}
 		}
-		
+
 		if (obj instanceof PjString) {
 			return new PdfString( ((PjString)obj).getString() );
 		}
-		
+
 		if (obj instanceof PjName) {
 			return new PdfName( ((PjName)obj).getString() );
 		}
-		
+
 		if (obj instanceof PjArray) {
 			Vector v = ((PjArray)obj).getVector();
 			int vsize = v.size();
@@ -154,7 +154,7 @@ public class PjxConvert {
 			}
 			return new PdfArray(list);
 		}
-		
+
 		if (obj instanceof PjDictionary) {
 			Hashtable h = ((PjDictionary)obj).getHashtable();
 			HashMap map = new HashMap(h.size());
@@ -165,7 +165,7 @@ public class PjxConvert {
 			}
 			return new PdfDictionary(map);
 		}
-		
+
 		if (obj instanceof PjStream) {
 			PjStream os = (PjStream)obj;
 			byte[] ob = os.getBuffer();
@@ -178,7 +178,7 @@ public class PjxConvert {
 			buffer.position(0);
 			return new PdfStream(new PdfDictionary(dictionary), buffer);
 		}
-		
+
 		if (obj instanceof PjReference) {
 			PjReference r = (PjReference)obj;
 			return new PdfReference( r.getObjNumber().getInt(),
@@ -186,7 +186,7 @@ public class PjxConvert {
 		}
 
 		throw new com.etymon.pj.exception.PdfFormatException("Error converting object from PJ format.");
-		
+
 	}
 
 	/**
@@ -200,12 +200,12 @@ public class PjxConvert {
 		synchronized (manager) {
 
 			PdfModifier mod = new PdfModifier(manager);
-			
+
 			ArrayList fieldList = new ArrayList();
-			
+
 			// get the Catalog
 			PdfDictionary catalog = mod.getCatalog();
-			
+
 			// get the AcroForm
 			PdfDictionary acroForm;
 			try {
@@ -215,25 +215,25 @@ public class PjxConvert {
 			catch (ClassCastException e) {
 				throw new com.etymon.pjx.PdfFormatException("AcroForm object is not a dictionary.");
 			}
-			
+
 			if (acroForm == null) {
 				return fieldList;
 			}
-			
+
 			// for now we assume that all root fields have no
 			// children; so we treat Fields as an array
-			
+
 			// get Fields array
 			PdfArray fields = (PdfArray)(acroForm.getMap().get(new PdfName("Fields")));
 			if (fields == null) {
 				return fieldList;
 			}
 			List fieldsV = fields.getList();
-			
+
 			// loop through all fields
 			int fieldsV_n = fieldsV.size();
 			for (int x = 0; x < fieldsV_n; x++) {
-				
+
 				// get the field object
 				PdfReference fieldRef;
 				try {
@@ -242,11 +242,11 @@ public class PjxConvert {
 				catch (ClassCastException e) {
 					throw new com.etymon.pjx.PdfFormatException("Fields array element is not a reference.");
 				}
-				
+
 				pjxGetFieldsAddField(manager, fieldList, fieldRef);
-				
+
 			}
-			
+
 			return fieldList;
 		}
 	}
@@ -270,7 +270,7 @@ public class PjxConvert {
 
 		// add the field to the list
 		fieldList.add(field);
-		
+
 		// check if there are any kids
 		PdfArray kids;
 		try {
@@ -279,7 +279,7 @@ public class PjxConvert {
 		catch (ClassCastException e) {
 			throw new com.etymon.pjx.PdfFormatException("Kids object is not an array.");
 		}
-		
+
 		// if there are kids, descend the tree
 		if (kids != null) {
 			List kidsV = kids.getList();
@@ -294,12 +294,12 @@ public class PjxConvert {
 				catch (ClassCastException e) {
 					throw new com.etymon.pjx.PdfFormatException("Kids array element is not a reference.");
 				}
-				
+
 				pjxGetFieldsAddField(manager, fieldList, fieldRef2);
 
 			}
 		}
-		
+
 	}
 
 	/**
@@ -318,16 +318,16 @@ public class PjxConvert {
 				Map origFieldHtRO = origField.getMap();
 				HashMap origFieldHt = new HashMap(origFieldHtRO.size());
 				origFieldHt.putAll(origFieldHtRO);
-				
+
 				Map fieldHt = field.getMap();
-				
+
 				// store old value for use in search/replace within appeareances stream(s)
 				PdfString oldValue = (PdfString)(fieldHt.get(new PdfName("V")));
-				
+
 				PdfString valueString = new PdfString(value);
 				origFieldHt.put(new PdfName("V"), valueString);
 				origFieldHt.put(new PdfName("DV"), valueString);
-				
+
 				// determine quadding
 				PdfInteger q = (PdfInteger)(manager.getObjectIndirect((PdfObject)(fieldHt.get(new PdfName("Q")))));
 				boolean leftJustified = false;
@@ -347,7 +347,7 @@ public class PjxConvert {
 						leftJustified = true;
 					}
 				}
-				
+
 				PdfDictionary ap = (PdfDictionary)(manager.getObjectIndirect((PdfObject)(fieldHt.get(new PdfName("AP")))));
 				if (ap != null) {
 					Map apHtReadOnly = ap.getMap();
@@ -357,8 +357,8 @@ public class PjxConvert {
 					int apnId;
 					PdfReference apnRef;
 					PdfObject apn;
-					PdfDictionary apnDict;
-					byte[] apnBuffer;
+					// PdfDictionary apnDict;
+					// byte[] apnBuffer;
 					if (apnObj instanceof PdfReference) {
 						// it's an indirect object
 						apnRef = (PdfReference)apnObj;
@@ -371,13 +371,13 @@ public class PjxConvert {
 						apHt.put(new PdfName("N"), apnRef);
 						apn = apnObj;
 					}
-					
+
 					// "/C" = center text
 					// this assumes Courier 10 pt; we can add support
 					// for others if needed.
 					// it also assumes a page width of 8.5"; this also could
 					// be adjusted or read from the document.
-					
+
 					float rectX1 = 0;
 					float rectX2 = 0;
 					float rectWidth = 0;
@@ -390,7 +390,7 @@ public class PjxConvert {
 						rectX2 = ((PdfNumber)rectList.get(2)).getFloat();
 						rectWidth = rectX2 - rectX1;
 					}
-					
+
 					if ( (apn != null) && (apn instanceof PdfStream) ) {
 						// if centered: remove any text matrix adjustments.
 						// get page mark operators
@@ -436,7 +436,7 @@ public class PjxConvert {
 	 */
 	private static void pjxReplaceTextData(Vector pmVector, PdfString oldText, PdfString newText)
 		throws com.etymon.pj.exception.PdfFormatException {
-		
+
 		// this method replaces text data oldS with newS
 
 		int pmX = pmVector.size();
@@ -447,10 +447,10 @@ public class PjxConvert {
 		// no particular reason for searching backwards; just
 		// because this was adapted from clearTextMatrixX()
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTj) {
 				XTj tj = (XTj)pm;
 				if (tj.getText().equals(oldTextPj)) {
@@ -458,10 +458,10 @@ public class PjxConvert {
 					pmVector.setElementAt(newTj, pmX);
 				}
 			}
-			
+
 		}
 	}
-	
+
 	// used exclusively by updateFieldValue()
 	/**
 	   @deprecated
@@ -475,17 +475,17 @@ public class PjxConvert {
 		int pmX = pmVector.size();
 		float textWidth = 0;
 		float rectCenter = rectWidth / 2;
-		
+
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTj) {
 				XTj tj = (XTj)pm;
 				textWidth = tj.getText().getString().length() * 6;
 			}
-			
+
 			if (pm instanceof XTm) {
 				float newX = rectCenter - (textWidth / 2);
 				if (newX < 0) {
@@ -502,14 +502,12 @@ public class PjxConvert {
 				pmVector.setElementAt(newTm, pmX);
 				pmX = 0;  // Tm found, now we can stop
 			}
-			
+
 		}
 	}
-	
+
+	/*
 	// used exclusively by updateFieldValue()
-	/**
-	   @deprecated
-	 */
 	private static void pjxClearTextMatrixX(Vector pmVector) {
 		// this method examines the last text matrix in
 		// pmVector and sets the X matrix value to 0.
@@ -517,10 +515,10 @@ public class PjxConvert {
 		int pmX = pmVector.size();
 
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTm) {
 				XTm tm = (XTm)pm;
 				XTm newTm = new XTm(
@@ -533,9 +531,10 @@ public class PjxConvert {
 				pmVector.setElementAt(newTm, pmX);
 				pmX = 0;  // Tm found, now we can stop
 			}
-			
+
 		}
 	}
+	*/
 
 	/**
 	   Returns a clone of a field node such that all inherited
@@ -599,14 +598,14 @@ public class PjxConvert {
 			}
 		}
 	}
-	
+
 	// used exclusively by inheritFieldAttributes()
 	/**
 	   @deprecated
 	 */
 	private static void pjxInheritFieldAttributesCollapse(
 		PjName name, Hashtable ht, PjDictionary newNode, PjDictionary parent) {
-		
+
 		if (ht.get(name) == null) {
 			Object obj = parent.getHashtable().get(name);
 			if (obj != null) {

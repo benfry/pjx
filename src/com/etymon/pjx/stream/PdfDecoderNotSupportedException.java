@@ -4,8 +4,6 @@
 
 package com.etymon.pjx.stream;
 
-import com.etymon.pjx.*;
-
 /**
    Thrown if stream decoding requires a decoder method that is not
    supported by this package.
@@ -13,7 +11,7 @@ import com.etymon.pjx.*;
 */
 public class PdfDecoderNotSupportedException
 	extends PdfDecoderException {
-	
+
 	/**
 	   Creates an instance of this exception with a detailed
 	   message.
@@ -22,7 +20,7 @@ public class PdfDecoderNotSupportedException
 	public PdfDecoderNotSupportedException(String s) {
 		super(s);
 	}
-	
+
 	/**
 	   Creates an instance of this exception with a detailed
 	   message and offset.  A detailed message is a String that

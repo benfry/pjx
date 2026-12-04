@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -45,7 +44,7 @@ public class Xy
 		z = z + writeln(os, " y");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -53,7 +52,7 @@ public class Xy
 	public Object clone() {
 		return this;
 	}
-	
+
 	public boolean equals(Object obj) {
 		if (obj == null) {
 			return false;
@@ -72,5 +71,5 @@ public class Xy
 	private PjNumber _y1;
 	private PjNumber _x3;
 	private PjNumber _y3;
-	
+
 }

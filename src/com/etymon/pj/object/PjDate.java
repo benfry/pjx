@@ -1,8 +1,5 @@
 package com.etymon.pj.object;
 
-import java.io.*;
-import com.etymon.pj.exception.*;
-
 /**
    A representation of the PDF Date type.
    @author Nassib Nassar
@@ -30,5 +27,5 @@ public class PjDate
 	public static boolean isLike(PjString s) {
 	}
 	*/
-	
+
 }

@@ -18,13 +18,13 @@ public class PdfAppender {
 	   and will be superceded when logging is implemented.
 	 */
 	protected boolean _printFileNames = false;
-	
+
 	protected static PdfObject renumber(PdfObject obj, int offset) throws PdfFormatException {
 
 		if (obj == null) {
 			return null;
 		}
-		
+
 		if (obj instanceof PdfArray) {
 			List list = ((PdfArray)obj).getList();
 			ArrayList nlist = new ArrayList(list.size());
@@ -32,8 +32,8 @@ public class PdfAppender {
 				nlist.add( renumber((PdfObject)t.next(), offset) );
 			}
 			return new PdfArray(nlist);
-		}			
-		
+		}
+
 		if (obj instanceof PdfDictionary) {
 			Map map = ((PdfDictionary)obj).getMap();
 			HashMap nmap = new HashMap(map.size());
@@ -50,16 +50,16 @@ public class PdfAppender {
 			bb.position(0);
 			return new PdfStream( (PdfDictionary)renumber(s.getDictionary(), offset), bb );
 		}
-			
+
 		if (obj instanceof PdfReference) {
 			PdfReference r = (PdfReference)obj;
 			return new PdfReference(r.getObjectNumber() + offset, 0);
 		}
-		
+
 		return obj;
-		
+
 	}
-	
+
 	/**
 	   The array of PDF managers.
 	*/
@@ -78,7 +78,7 @@ public class PdfAppender {
 	   been used.
 	 */
 	protected boolean _used;
-	
+
 	/**
 	   The PDF writer.
 	*/
@@ -102,7 +102,7 @@ public class PdfAppender {
 
 		_m = new PdfManager[managers.length];
 		System.arraycopy(managers, 0, _m, 0, managers.length);
-		
+
 		_w = writer;
 
 		_used = false;
@@ -134,7 +134,7 @@ public class PdfAppender {
 			}
 			_m[x++] = (PdfManager)obj;
 		}
-		
+
 		_w = writer;
 
 		_used = false;
@@ -155,7 +155,7 @@ public class PdfAppender {
 		}
 
 		_used = true;
-		
+
 		PdfManager[] ma = _m;
 		PdfWriter w = _w;
 
@@ -180,7 +180,7 @@ public class PdfAppender {
 		if (ma.length == 1) {
 			return;
 		}
-		
+
 		long prev = ma[0].getStartxref();
 
 		// get the page tree root object
@@ -197,7 +197,7 @@ public class PdfAppender {
 		PdfDictionary acroForm = (PdfDictionary)ma[0].getObjectIndirect(acroFormObj);
 		if (acroForm != null) {
 			Map acroFormMap = acroForm.getMap();
-			int acroFormMapSize = acroFormMap.size();
+			// int acroFormMapSize = acroFormMap.size();
 			// we only copy the dictionary as a whole if
 			// we don't have one yet
 			if (newAcroFormMap == null) {
@@ -217,7 +217,7 @@ public class PdfAppender {
 			}
 			fieldsRef[0] = fr;
 			fields[0] = ff;
-			
+
 		}
 
 		int pageCount;
@@ -229,9 +229,9 @@ public class PdfAppender {
 		} else {
 			pageCount = 0;
 		}
-		
+
 		_renumber_offset = manager.getXrefTableSize();
-		
+
 		// next append the remaining documents
 		for (int mx = 1; mx < ma.length; mx++) {
 
@@ -240,11 +240,11 @@ public class PdfAppender {
 			if (_printFileNames) {
 				System.out.println(m.getReader().getInput().getName());
 			}
-			
+
 			// first extract needed information, before we
 			// renumber all of the objects.  we need the
 			// object number of the root of the page tree.
-			
+
 			manager = m;
 			modifier = new PdfModifier(manager);
 			pageTreeRootRef = modifier.getPageTreeRootReference();
@@ -255,7 +255,7 @@ public class PdfAppender {
 			// using it to get the number of pages until
 			// later when we can get the renumbered
 			// version of the page tree root
-			
+
 			// get the interactive form dictionary
 			catalog = modifier.getCatalog();
 			acroFormObj = (PdfObject)catalog.getMap().get(new PdfName("AcroForm"));
@@ -289,7 +289,7 @@ public class PdfAppender {
 				fieldsRef[mx] = fr;
 				fields[mx] = ff;
 			}
-			
+
 			// next read all the objects, renumber them,
 			// and write them to the output
 
@@ -302,25 +302,25 @@ public class PdfAppender {
 			index[0] = XrefTable.ENTRY_FREE;
 			generation[0] = 65535;
 			usage[0] = XrefTable.ENTRY_FREE;
-			
+
 			for (int x = 1; x < xtSize; x++) {
-				
+
 				PdfObject obj = m.getObject(x);
-				
+
 				if (obj != null) {
 
 					obj = renumber(obj, _renumber_offset);
-					
+
 					index[_renumber_offset + x] = pos;
 					generation[_renumber_offset + x] = 0;
 					usage[_renumber_offset + x] = XrefTable.ENTRY_IN_USE;
 
-					
+
 					pos += w.writeObjectIndirect(obj, x + _renumber_offset, 0);
 
 					if ((x + _renumber_offset) == pageTreeRootId[mx]) {
 						pageTreeRoot[mx] = (PdfDictionary)obj;
-						
+
 						// now we can get the number of pages
 						countObj =
 							(PdfInteger)manager.getObjectIndirect((PdfObject)(
@@ -328,37 +328,37 @@ public class PdfAppender {
 						if (countObj != null) {
 							pageCount += countObj.getInt();
 						}
-						
+
 					}
  				} else {
-					
+
  					generation[_renumber_offset + x] = 0;
  					usage[_renumber_offset + x] = XrefTable.ENTRY_FREE;
-					
+
  				}
 
 			}
-			
+
 			// finally, write the xref table and trailer
 
 			PdfDictionary trailer = m.getTrailerDictionary();
 			Map trailerMap = trailer.getMap();
 
 			HashMap ntrailerMap = new HashMap(trailerMap);
-			
+
 			ntrailerMap.put(new PdfName("Size"), new PdfInteger(_renumber_offset + nxtSize));
 			ntrailerMap.put(new PdfName("Prev"), new PdfLong(prev));
 
 			prev = pos;
-			
+
 			PdfDictionary ntrailer = new PdfDictionary(ntrailerMap);
-			
+
 			XrefTable nxt = new XrefTable(index, generation, usage, ntrailer);
 
 			pos += w.writeXrefTable(nxt, pos);
 
 			_renumber_offset = nxtSize;
-			
+
 		}
 
 		// write the old page tree roots and field
@@ -368,7 +368,7 @@ public class PdfAppender {
 		int newFieldsId = _renumber_offset + 1;
 		int newCatalogId = _renumber_offset + 1 + fields.length;
 		int xtSize = _renumber_offset + 2 + fields.length;
-		
+
 		long[] index = new long[xtSize];
 		int[] generation = new int[xtSize];
 		byte[] usage = new byte[xtSize];
@@ -402,19 +402,19 @@ public class PdfAppender {
 					index[id] = pos;
 					generation[id] = gen;
 					usage[id] = XrefTable.ENTRY_IN_USE;
-					
+
 					// update parent value
 					PdfDictionary d = (PdfDictionary)fields[y].get(x);
 					Map map = d.getMap();
 					HashMap nmap = new HashMap(map);
 					nmap.put(new PdfName("Parent"), new PdfReference(newFieldsId + y, 0));
-					
+
 					pos += w.writeObjectIndirect(new PdfDictionary(nmap),
 								     id, gen);
 				}
 			}
 		}
-		
+
 		// write the new page tree root, which contains the
 		// root from each document
 
@@ -431,18 +431,18 @@ public class PdfAppender {
 		index[newPageTreeRootId] = pos;
 		generation[newPageTreeRootId] = 0;
 		usage[newPageTreeRootId] = XrefTable.ENTRY_IN_USE;
-		
+
 		pos += w.writeObjectIndirect(new PdfDictionary(rootMap), newPageTreeRootId, 0);
 
 		// write the new fields roots, which contain all the
 		// fields
 
 		List fieldRootList = new ArrayList(fields.length);
-		
+
 		for (int x = 0; x < fields.length; x++) {
 
 			if (fields[x] != null) {
-			
+
 				rootMap = new HashMap();
 				kids = new ArrayList(fields[x].size());
 				for (Iterator t = fieldsRef[x].iterator(); t.hasNext(); ) {
@@ -450,14 +450,14 @@ public class PdfAppender {
 					kids.add(ref);
 				}
 				rootMap.put(new PdfName("Kids"), new PdfArray(kids));
-				
+
 				rootMap.put(new PdfName("T"), new PdfString("A" + x));
-				
+
 				int n = newFieldsId + x;
 				index[n] = pos;
 				generation[n] = 0;
 				usage[n] = XrefTable.ENTRY_IN_USE;
-				
+
 				pos += w.writeObjectIndirect(new PdfDictionary(rootMap), n, 0);
 
 				fieldRootList.add(new PdfReference(n, 0));
@@ -475,7 +475,7 @@ public class PdfAppender {
 		} else {
 			buildAcroFormMap = null;
 		}
-		
+
 		// write the new catalog
 
 		HashMap catalogMap = new HashMap();
@@ -484,25 +484,25 @@ public class PdfAppender {
 		if (buildAcroFormMap != null) {
 			catalogMap.put(new PdfName("AcroForm"), new PdfDictionary(buildAcroFormMap));
 		}
-			       
+
 		index[newCatalogId] = pos;
 		generation[newCatalogId] = 0;
 		usage[newCatalogId] = XrefTable.ENTRY_IN_USE;
-		
+
 		pos += w.writeObjectIndirect(new PdfDictionary(catalogMap), newCatalogId, 0);
 
 		// write the final xref table and trailer
-		
+
 		HashMap ntrailerMap = new HashMap();
-		
+
 		ntrailerMap.put(new PdfName("Size"), new PdfInteger(xtSize));
 		ntrailerMap.put(new PdfName("Prev"), new PdfLong(prev));
 		ntrailerMap.put(new PdfName("Root"), new PdfReference(newCatalogId, 0));
-		
+
 		PdfDictionary ntrailer = new PdfDictionary(ntrailerMap);
-		
+
 		XrefTable nxt = new XrefTable(index, generation, usage, ntrailer);
-		
+
 		pos += w.writeXrefTable(nxt, pos);
 
 	}
@@ -536,7 +536,7 @@ public class PdfAppender {
 				throw new PdfFormatException(args[x] + ": " + e.getMessage(), e.getOffset());
 			}
 		}
-		
+
 		PdfWriter w = new PdfWriter(new File(args[args.length - 1]));
 
 		PdfAppender a = new PdfAppender(m, w);
@@ -545,6 +545,6 @@ public class PdfAppender {
 
 		w.close();
 
-	}	
+	}
 
 }

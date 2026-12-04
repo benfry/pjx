@@ -7,7 +7,6 @@ package com.etymon.pjx;
 import java.io.*;
 import java.nio.*;
 import java.nio.channels.*;
-import java.util.*;
 
 /**
    Writes a PDF document.  Most applications do not need to access
@@ -41,7 +40,7 @@ public final class PdfWriter {
 	   The header to write at the beginning of PDF files.
 	*/
 	protected static final String PDF_HEADER = "%PDF-" + PdfWriter.PDF_VERSION + "\n%\323\343\317\342\n";
-	
+
 	/**
 	   The PDF version output by this package.
 	*/
@@ -60,7 +59,7 @@ public final class PdfWriter {
 		_dos = new DataOutputStream(_bos);
 		_fc = _fos.getChannel();
 	}
-	
+
         /**
            Creates a writer for a PDF document to be written to an
            <code>OutputStream</code>.  The calling method should
@@ -115,7 +114,7 @@ public final class PdfWriter {
 			return _dos;
 		}
 	}
-	
+
 	/**
 	   Returns the file channel associated with this writer.
 	   @return the file channel.
@@ -162,7 +161,7 @@ public final class PdfWriter {
 
 				PdfInput pdfInput = reader.getPdfInput();
 				long inputLen = pdfInput.getLength();
-				
+
 				if (inputLen <= Integer.MAX_VALUE) {
 
 					return writeByteBuffer( pdfInput.readBytes(0, inputLen) );
@@ -187,9 +186,9 @@ public final class PdfWriter {
 
 					}
 					return count;
-					
+
 				}
-				
+
 			}
 		}
 	}
@@ -206,7 +205,7 @@ public final class PdfWriter {
 			return header.length();
 		}
 	}
-	
+
 	/**
 	   Writes a PDF object to the document as an indirect object.
 	   @param obj the object to write.
@@ -234,9 +233,9 @@ public final class PdfWriter {
 	public int writeObjectIndirect(PdfObject obj, int number, int generation) throws IOException {
 		synchronized (this) {
 
-			String s, t;
+			String s;
 			int count = 0;
-			
+
 			if (number != -1) {
 				s = Integer.toString(number) + " " +
 					Integer.toString(generation) + " obj\n";
@@ -270,5 +269,5 @@ public final class PdfWriter {
 			return xt.writePdf(this, startxref);
 		}
 	}
-	
+
 }

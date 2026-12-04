@@ -4,8 +4,6 @@
 
 package com.etymon.pjx;
 
-import java.io.*;
-
 /**
    The abstract superclass of classes <code>PdfInteger</code>,
    <code>PdfFloat</code>, and <code>PdfLong</code>.

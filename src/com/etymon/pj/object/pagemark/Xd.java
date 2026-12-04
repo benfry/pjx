@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -19,7 +18,7 @@ public class Xd
 	public PjArray getArray() {
 		return _array;
 	}
-	
+
 	public PjNumber getPhase() {
 		return _phase;
 	}
@@ -31,7 +30,7 @@ public class Xd
 		z = z + writeln(os, " d");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -40,7 +39,7 @@ public class Xd
         public Object clone() throws CloneNotSupportedException {
 		return new Xd((PjArray)(_array.clone()), _phase);
 	}
-	
+
 	public boolean equals(Object obj) {
 		if (obj == null) {
 			return false;
@@ -55,5 +54,5 @@ public class Xd
 
 	private PjArray _array;
 	private PjNumber _phase;
-	
+
 }

@@ -2,7 +2,6 @@ package com.etymon.pj.object;
 
 import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 
 /**
    A representation of the PDF array type.

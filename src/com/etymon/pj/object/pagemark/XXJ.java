@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -24,7 +23,7 @@ public class XXJ
 		z = z + writeln(os, " J");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -32,7 +31,7 @@ public class XXJ
 	public Object clone() {
 		return this;
 	}
-	
+
 	public boolean equals(Object obj) {
 		if (obj == null) {
 			return false;
@@ -45,5 +44,5 @@ public class XXJ
 	}
 
 	private PjNumber _lineCap;
-	
+
 }

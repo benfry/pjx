@@ -1,9 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
-import java.io.*;
-import java.util.*;
-import com.etymon.pj.*;
-import com.etymon.pj.object.*;
+import com.etymon.pj.object.BaseObject;
 
 /**
    The base class for all page marking objects and operators.

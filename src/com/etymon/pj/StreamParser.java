@@ -1,6 +1,5 @@
 package com.etymon.pj;
 
-import java.io.*;
 import java.util.*;
 import com.etymon.pj.exception.*;
 import com.etymon.pj.object.*;
@@ -10,11 +9,11 @@ public class StreamParser {
 
 	public StreamParser() {
 	}
-	
+
 	public Vector parse(PjStream stream) throws PdfFormatException {
 		_buffer = stream.getBuffer();
 		_stack = new Stack();
-		int b;
+		// int b;
 		_counter = 0;
 		_image = false;
 		while (_counter < _buffer.length) {
@@ -49,7 +48,7 @@ public class StreamParser {
 		} while (done == false);
 		_token = "";
 	}
-	
+
 	private void getToken() {
 		// inline image data (BI-ID-EI) are a special case
 		if (_image == true) {
@@ -910,7 +909,7 @@ public class StreamParser {
 			(Character.isDigit(_token.charAt(0)))
 			|| (_token.charAt(0) == '-')
 			|| (_token.charAt(0) == '.') ) {
-			_stack.push(new PjNumber(new Float(_token).floatValue()));
+			_stack.push(new PjNumber(Float.valueOf(_token)));
 		}
 		else if (_token.charAt(0) == '(') {
 			_stack.push(new PjString(PjString.decodePdf(_token)));
@@ -967,9 +966,9 @@ public class StreamParser {
 	private boolean _image;
 
 	private PjNumber _n1, _n2, _n3, _n4, _n5, _n6;
-	private Stack _k1;
+	// private Stack _k1;
 	private boolean _b1;
-	private int _x1, _x2;
+	// private int _x1, _x2;
 	private Vector _v1;
 	private Object _o1, _o2, _o3, _o4, _o5, _o6;
 	private PjName _m1;

@@ -1,8 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -27,5 +25,5 @@ public abstract class PageMarkObject
 	}
 
 	protected Vector _operators;
-	
+
 }

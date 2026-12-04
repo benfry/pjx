@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -18,13 +17,13 @@ public class Xgs
 	public PjName getName() {
 		return _name;
 	}
-	
+
 	public long writePdf(OutputStream os) throws IOException {
 		long z = _name.writePdf(os);
 		z = z + writeln(os, " gs");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -32,7 +31,7 @@ public class Xgs
 	public Object clone() {
 		return this;
 	}
-	
+
 	public boolean equals(Object obj) {
 		if (obj == null) {
 			return false;
@@ -45,5 +44,5 @@ public class Xgs
 	}
 
 	private PjName _name;
-	
+
 }

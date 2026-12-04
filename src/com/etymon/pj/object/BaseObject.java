@@ -1,7 +1,6 @@
 package com.etymon.pj.object;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.*;
 
 /**
@@ -17,7 +16,7 @@ public abstract class BaseObject
 	   @exception CloneNotSupportedException if the instance can not be cloned.
 	*/
 	public abstract Object clone() throws CloneNotSupportedException;
-	
+
 	/**
 	   Writes this object to a file in PDF format.
 	   @param raf the file to write to.
@@ -39,7 +38,7 @@ public abstract class BaseObject
 		os.write((int)c);
 		return 1;
 	}
-	
+
 	/**
 	   Writes a byte[] to a stream.
 	   @param os the stream to write to.
@@ -52,7 +51,7 @@ public abstract class BaseObject
 		os.write(b);
 		return b.length;
 	}
-	
+
 	/**
 	   Writes an Object to a stream.
 	   @param os the stream to write to.

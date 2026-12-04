@@ -1,7 +1,6 @@
 package com.etymon.pj.object.pagemark;
 
 import java.io.*;
-import java.util.*;
 import com.etymon.pj.object.*;
 
 /**
@@ -28,7 +27,7 @@ public class Xquot
 	public PjString getText() {
 		return _text;
 	}
-	
+
 	public long writePdf(OutputStream os) throws IOException {
 		long z = _aw.writePdf(os);
 		z = z + write(os, ' ');
@@ -38,7 +37,7 @@ public class Xquot
 		z = z + writeln(os, " \"");
 		return z;
 	}
-	
+
 	/**
 	   Returns a deep copy of this object.
 	   @return a deep copy of this object.
@@ -46,7 +45,7 @@ public class Xquot
 	public Object clone() {
 		return this;
 	}
-	
+
 	public boolean equals(Object obj) {
 		if (obj == null) {
 			return false;
@@ -63,5 +62,5 @@ public class Xquot
 	private PjNumber _aw;
 	private PjNumber _ac;
 	private PjString _text;
-	
+
 }
