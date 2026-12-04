@@ -1,8 +1,6 @@
 package com.etymon.pj.object;
 
-import java.io.*;
 import java.util.*;
-import com.etymon.pj.*;
 import com.etymon.pj.exception.*;
 
 /**
@@ -84,5 +82,5 @@ public class PjPages
 	public Object clone() throws CloneNotSupportedException {
 		return new PjPages(cloneHt());
 	}
-	
+
 }

@@ -93,7 +93,7 @@ public class Pdf {
 		z = z + PjObject.writeln(os, PjConst.COPYRIGHT_IN_PDF);
 		z = z + PjObject.writeln(os, "%\323\343\317\342");
 		PjObject obj;
-		Integer objnum;
+		// Integer objnum;
 		int highest = 0;
 		int size = _objects.size();
 		long[] position = new long[size];
@@ -118,7 +118,7 @@ public class Pdf {
 		z = z + PjObject.writeln(os, "xref");
 		int p = 0;
 		int r;
-		Long g;
+		// Long g;
 		String s;
 		position[0] = -1;
 		int count = 0;
@@ -131,14 +131,14 @@ public class Pdf {
 				r++;
 			}
 			z = z + PjObject.write(os, p + " ");
-			z = z + PjObject.writeln(os, new Integer(r - p));
+			z = z + PjObject.writeln(os, Integer.valueOf(r - p));
 			for (int x = p; x < r; x++) {
 				count++;
 				if (x == 0) {
 					z = z + PjObject.write(os,
 								 "0000000000 65535 f \n");
 				} else {
-					s = new Long(position[x]).toString();
+					s = Long.valueOf(position[x]).toString();
 					for (int w = 1;
 					     (w + s.length()) <= 10; w++) {
 						z = z + PjObject.write(os, "0");
@@ -156,7 +156,7 @@ public class Pdf {
 		z = z + trailer.writePdf(os);
 		z = z + PjObject.writeln(os, "");
 		z = z + PjObject.writeln(os, "startxref");
-		z = z + PjObject.writeln(os, new Long(startxref));
+		z = z + PjObject.writeln(os, Long.valueOf(startxref));
 		z = z + PjObject.writeln(os, "%%EOF");
 	}
 
@@ -386,7 +386,7 @@ public class Pdf {
 	   number was given.
 	   @exception InvalidPdfObjectException if an invalid object
 	   type is encountered.
-	*/	   
+	*/
 	public int getPage(int pageNumber) throws IndexOutOfBoundsException, InvalidPdfObjectException {
 		if (pageNumber < 1) {
 			throw new IndexOutOfBoundsException("Page number " + pageNumber + " is not >= 1.");
@@ -437,7 +437,7 @@ public class Pdf {
 			return found;
 		}
 	}
-	
+
 	// we should split this out so that once we find the parent
 	// node, we call a method to add the new page; we'll need to
 	// use it in insertPage() also.
@@ -512,7 +512,7 @@ public class Pdf {
 				otherFieldsV = otherFields.getVector();
 			}
 		}
-		
+
 		// locate the root Pages node in the other document
 		int pagesId = pdf.getRootPages();
 		PjDictionary d;
@@ -572,7 +572,7 @@ public class Pdf {
 				obj.renumber(map);
 			}
 		}
-		
+
 		// create a new root Pages node that includes the root nodes from the two documents
 		PjPages newPages = new PjPages();
 		int newPagesId = registerObject(newPages);
@@ -617,7 +617,7 @@ public class Pdf {
 				}
 			}
 		}
-		
+
 	}
 
 	/**
@@ -636,7 +636,7 @@ public class Pdf {
 		}
 		return catalogRef.getObjNumber().getInt();
 	}
-	
+
 	/**
 	   Looks up the root Pages object of this document's Pages tree.
 	   @return the object number of the root Pages object.
@@ -662,7 +662,7 @@ public class Pdf {
 		}
 		return pagesRef.getObjNumber().getInt();
 	}
-	
+
 	/**
 	   Looks up the Info dictionary within this document's trailer.
 	   The Info dictionary contains general information about the
@@ -682,7 +682,7 @@ public class Pdf {
 		}
 		return r;
 	}
-	
+
 	/**
 	   Sets the Info dictionary within this document's trailer.
 	   @param ref a reference to the Info dictionary.
@@ -710,7 +710,7 @@ public class Pdf {
 		}
 		return d;
 	}
-	
+
 	/**
 	   Sets the Encrypt dictionary within this document's trailer.
 	   @param ref a reference to the Encrypt dictionary.
@@ -859,7 +859,7 @@ public class Pdf {
 		if (acroForm == null) {
 			return fieldList;
 		}
-		
+
 		// for now we assume that all root fields have no
 		// children; so we treat Fields as an array
 
@@ -869,7 +869,7 @@ public class Pdf {
 			return fieldList;
 		}
 		Vector fieldsV = fields.getVector();
-		
+
 		// loop through all fields
 		int fieldsV_n = fieldsV.size();
 		for (int x = 0; x < fieldsV_n; x++) {
@@ -888,7 +888,7 @@ public class Pdf {
 		}
 
 		return fieldList;
-		
+
 	}
 
 
@@ -908,7 +908,7 @@ public class Pdf {
 
 		// add the field to the list
 		fieldList.addElement(field);
-		
+
 		// check if there are any kids
 		PjArray kids;
 		try {
@@ -917,7 +917,7 @@ public class Pdf {
 		catch (ClassCastException e) {
 			throw new InvalidPdfObjectException("Kids object is not an array.");
 		}
-		
+
 		// if there are kids, descend the tree
 		if (kids != null) {
 			Vector kidsV = kids.getVector();
@@ -932,15 +932,15 @@ public class Pdf {
 				catch (ClassCastException e) {
 					throw new InvalidPdfObjectException("Kids array element is not a reference.");
 				}
-				
+
 				getFieldsAddField(fieldList, fieldRef2);
 
 			}
 		}
-		
+
 	}
 
-	
+
 	public void updateFieldValue(PjDictionary origField, PjDictionary field, String value)
 		throws PdfFormatException, InvalidPdfObjectException {
 
@@ -950,11 +950,11 @@ public class Pdf {
 
 		// store old value for use in search/replace within appeareances stream(s)
 		PjString oldValue = (PjString)(fieldHt.get(PjName.V));
-			
+
 		PjString valueString = new PjString(value);
 		origFieldHt.put(PjName.V, valueString);
 		origFieldHt.put(PjName.DV, valueString);
-		
+
 		// determine quadding
 		PjNumber q = (PjNumber)(resolve((PjObject)(fieldHt.get(PjName.Q))));
 		boolean leftJustified = false;
@@ -1041,12 +1041,12 @@ public class Pdf {
 				byte[] ba = baos.toByteArray();
 				// register new (modified) stream in pdf document
 				registerObject(new PjStream(((PjStream)(apn)).getStreamDictionary(), ba), apnId);
-				
+
 			}
 		}
-			    
+
 	}
-	
+
 
 	// used exclusively by updateFieldValue()
 	private static void replaceTextData(Vector pmVector, PjString oldText, PjString newText) {
@@ -1057,10 +1057,10 @@ public class Pdf {
 		// no particular reason for searching backwards; just
 		// because this was adapted from clearTextMatrixX()
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTj) {
 				XTj tj = (XTj)pm;
 				if (tj.getText().equals(oldText)) {
@@ -1068,11 +1068,11 @@ public class Pdf {
 					pmVector.setElementAt(newTj, pmX);
 				}
 			}
-			
+
 		}
 	}
 
-	
+
 	// used exclusively by updateFieldValue()
 	private static void adjustTextMatrixX(Vector pmVector, float rectWidth) {
 		// this method examines the last text matrix in
@@ -1083,17 +1083,17 @@ public class Pdf {
 		int pmX = pmVector.size();
 		float textWidth = 0;
 		float rectCenter = rectWidth / 2;
-		
+
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTj) {
 				XTj tj = (XTj)pm;
 				textWidth = tj.getText().getString().length() * 6;
 			}
-			
+
 			if (pm instanceof XTm) {
 				float newX = rectCenter - (textWidth / 2);
 				if (newX < 0) {
@@ -1110,11 +1110,11 @@ public class Pdf {
 				pmVector.setElementAt(newTm, pmX);
 				pmX = 0;  // Tm found, now we can stop
 			}
-			
+
 		}
 	}
 
-	
+
 	// used exclusively by updateFieldValue()
 	private static void clearTextMatrixX(Vector pmVector) {
 		// this method examines the last text matrix in
@@ -1123,10 +1123,10 @@ public class Pdf {
 		int pmX = pmVector.size();
 
 		while (pmX > 0) {
-			
+
 			pmX--;
 			PageMark pm = (PageMark)(pmVector.elementAt(pmX));
-			
+
 			if (pm instanceof XTm) {
 				XTm tm = (XTm)pm;
 				XTm newTm = new XTm(
@@ -1139,11 +1139,11 @@ public class Pdf {
 				pmVector.setElementAt(newTm, pmX);
 				pmX = 0;  // Tm found, now we can stop
 			}
-			
+
 		}
 	}
 
-	
+
 	private void inheritPageAttributesCollapse(PjName name, Hashtable ht, PjPagesNode newNode, PjPagesNode parent) {
 		if (ht.get(name) == null) {
 			Object obj = parent.getHashtable().get(name);
