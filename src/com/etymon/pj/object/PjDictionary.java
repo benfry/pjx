@@ -44,9 +44,9 @@ public class PjDictionary
 	public long writePdf(OutputStream os) throws IOException {
 		long z = writeln(os, "<<");
 		PjName name;
-		for (Enumeration enum = _h.keys();
-		     enum.hasMoreElements();) {
-			name = ((PjName)(enum.nextElement()));
+		for (Enumeration en = _h.keys();
+		     en.hasMoreElements();) {
+			name = ((PjName)(en.nextElement()));
 			z = z + name.writePdf(os);
 			z = z + write(os, " ");
 			z = z + ((PjObject)(_h.get(name))).writePdf(os);
@@ -63,9 +63,9 @@ public class PjDictionary
 		StringBuffer sb = new StringBuffer("<<");
 		sb.append(PjConst.PDF_EOL);
 		PjName name;
-		for (Enumeration enum = _h.keys();
-		     enum.hasMoreElements();) {
-			name = ((PjName)(enum.nextElement()));
+		for (Enumeration en = _h.keys();
+		     en.hasMoreElements();) {
+			name = ((PjName)(en.nextElement()));
 			sb.append(name.toString());
 			sb.append(" ");
 			sb.append(((PjObject)(_h.get(name))).toString());
@@ -100,7 +100,7 @@ public class PjDictionary
 		}
 		return ht;
 	}
-	
+
 	/**
 	   Renumbers object references within this object.  This
 	   method calls itself recursively to comprehensively renumber
@@ -146,7 +146,7 @@ public class PjDictionary
 			return null;
 		}
 	}
-	
+
 	protected PjReference hgetReference(PjName name) throws InvalidPdfObjectException {
 		Object obj = _h.get(name);
 		if (obj != null) {
@@ -159,7 +159,7 @@ public class PjDictionary
 			return null;
 		}
 	}
-	
+
 	protected Hashtable _h;
-	
+
 }

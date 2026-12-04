@@ -136,8 +136,8 @@ public class PjInfo
 		boolean atLeastOneValid = false;
 		Hashtable h = dictionary.getHashtable();
 		PjName key;
-		for (Enumeration enum = h.keys(); enum.hasMoreElements();) {
-			key = (PjName)(enum.nextElement());
+		for (Enumeration en = h.keys(); en.hasMoreElements();) {
+			key = (PjName)(en.nextElement());
 			if ( ( ! key.equals(PjName.AUTHOR) ) &&
 			     ( ! key.equals(PjName.CREATIONDATE) ) &&
 			     ( ! key.equals(PjName.MODDATE) ) &&
@@ -164,7 +164,7 @@ public class PjInfo
 	public Object clone() throws CloneNotSupportedException {
 		return new PjInfo(cloneHt());
 	}
-	
+
 	private void addDefaults() {
 		// Here we insert the PjConst.COPYRIGHT_IN_INFO
 		// constant, which contains the pj copyright notice.
@@ -172,5 +172,5 @@ public class PjInfo
 		_h.put(PjName.PRODUCER, PjConst.COPYRIGHT_IN_INFO);
 		// also need to add CreationDate and ModDate
 	}
-	
+
 }
