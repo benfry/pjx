@@ -41,11 +41,15 @@ public class PjArray
 	   @exception IOException if an I/O error occurs.
 	 */
 	public long writePdf(OutputStream os) throws IOException {
-		long z = writeln(os, "[");
+		// modified to put arrays on a single line,
+		// because they get loooong [fry 261203]
+		// long z = writeln(os, "[");
+		long z = write(os, "[");
 		int size = _v.size();
 		for (int x = 0; x < size; x++) {
 			z = z + ((PjObject)(_v.elementAt(x))).writePdf(os);
-			z = z + writeln(os, "");
+			// z = z + writeln(os, "");
+			z = z + write(os, " ");  // add space between since no \n
 		}
 		z = z + write(os, "]");
 		return z;
@@ -73,7 +77,7 @@ public class PjArray
 		}
 		return v;
 	}
-	
+
 	/**
 	   Renumbers object references within this object.  This
 	   method calls itself recursively to comprehensively renumber
@@ -105,7 +109,7 @@ public class PjArray
 			}
 		}
 	}
-	
+
 	protected Vector _v;
-	
+
 }
